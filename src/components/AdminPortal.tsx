@@ -86,8 +86,8 @@ export default function AdminPortal() {
   const [invitees, setInvitees] = useState<Invitee[]>([]);
   const [categoryBudgets, setCategoryBudgets] = useState<Record<string, number>>(DEFAULT_BUDGETS);
   const [payerBudgets, setPayerBudgets] = useState<Record<string, number>>({
-    "Subhash": 1000000,
-    "Oshani": 1000000
+    "Nadir": 1000000,
+    "Maheshika": 1000000
   });
   const [isEditingBudgets, setIsEditingBudgets] = useState(false);
   const [newCategoryName, setNewCategoryName] = useState("");
@@ -123,7 +123,7 @@ export default function AdminPortal() {
     paidTo: "",
     paymentMethod: "Cash",
     receiptUrl: "",
-    paidBy: "Subhash",
+    paidBy: "Nadir",
     date: new Date().toISOString().split('T')[0]
   });
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
@@ -136,7 +136,7 @@ export default function AdminPortal() {
   });
   const [showQRModal, setShowQRModal] = useState(false);
   const [qrColor, setQrColor] = useState("#2c2c2c");
-  const [qrTextColor, setQrTextColor] = useState("#c5a059");
+  const [qrTextColor, setQrTextColor] = useState("#b89358");
   
   const getCookie = (name: string) => {
     const value = `; ${document.cookie}`;
@@ -488,7 +488,7 @@ export default function AdminPortal() {
           paidTo: "", 
           paymentMethod: "Cash",
           receiptUrl: "",
-          paidBy: "Subhash",
+          paidBy: "Nadir",
           date: new Date().toISOString().split('T')[0] 
         });
         fetchExpenses();
@@ -600,7 +600,7 @@ export default function AdminPortal() {
                     paidTo: "", 
                     paymentMethod: "Cash",
                     receiptUrl: "",
-                    paidBy: "Subhash",
+                    paidBy: "Nadir",
                     date: new Date().toISOString().split('T')[0] 
                   });
                   setSelectedFile(null);
@@ -1246,7 +1246,7 @@ export default function AdminPortal() {
                                paidTo: exp.paidTo || "",
                                paymentMethod: exp.paymentMethod || "Cash",
                                receiptUrl: exp.receiptUrl || "",
-                               paidBy: exp.paidBy || "Subhash",
+                               paidBy: exp.paidBy || "Nadir",
                                date: exp.date
                              });
                              setSelectedFile(null);
@@ -2138,7 +2138,7 @@ export default function AdminPortal() {
                 bgColor="#ffffff"
                 style={{ width: "200px", height: "200px" }}
                 imageSettings={{
-                  src: `data:image/svg+xml;base64,${btoa(`<svg xmlns="http://www.w3.org/2000/svg" width="500" height="150" viewBox="0 0 500 150"><rect width="500" height="150" fill="#ffffff" rx="30"/><text x="250" y="100" font-family="sans-serif" font-size="50" font-weight="bold" fill="${qrTextColor}" text-anchor="middle">Oshani &amp; Subhash</text></svg>`)}`,
+                  src: `data:image/svg+xml;base64,${btoa(`<svg xmlns="http://www.w3.org/2000/svg" width="500" height="150" viewBox="0 0 500 150"><rect width="500" height="150" fill="#ffffff" rx="30"/><text x="250" y="100" font-family="sans-serif" font-size="50" font-weight="bold" fill="${qrTextColor}" text-anchor="middle">Maheshika &amp; Nadir</text></svg>`)}`,
                   x: undefined,
                   y: undefined,
                   height: 150,

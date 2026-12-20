@@ -76,9 +76,9 @@ export default function ThankYouPage() {
         <div className="flex flex-col items-center pt-8 pb-5 px-6 sm:pt-7 sm:pb-5">
           {/* Top rule */}
           <div className="w-full flex items-center gap-3 mb-4">
-            <div className="flex-1 h-[1px] bg-[#c5a059]/40" />
-            <div className="w-1.5 h-1.5 rounded-full bg-[#c5a059]/60" />
-            <div className="flex-1 h-[1px] bg-[#c5a059]/40" />
+            <div className="flex-1 h-[1px] bg-[#b89358]/40" />
+            <div className="w-1.5 h-1.5 rounded-full bg-[#b89358]/60" />
+            <div className="flex-1 h-[1px] bg-[#b89358]/40" />
           </div>
 
           <h1
@@ -87,16 +87,16 @@ export default function ThankYouPage() {
           >
             Thank You
           </h1>
-          <p className="text-[9px] sm:text-[9px] font-sans font-medium tracking-[0.45em] text-[#c5a059] uppercase">
+          <p className="text-[9px] sm:text-[9px] font-sans font-medium tracking-[0.45em] text-[#b89358] uppercase">
             Our Wedding Day
           </p>
 
 
           {/* Bottom rule */}
           <div className="w-full flex items-center gap-3 mt-4">
-            <div className="flex-1 h-[1px] bg-[#c5a059]/40" />
-            <div className="w-1.5 h-1.5 rounded-full bg-[#c5a059]/60" />
-            <div className="flex-1 h-[1px] bg-[#c5a059]/40" />
+            <div className="flex-1 h-[1px] bg-[#b89358]/40" />
+            <div className="w-1.5 h-1.5 rounded-full bg-[#b89358]/60" />
+            <div className="flex-1 h-[1px] bg-[#b89358]/40" />
           </div>
         </div>
 
@@ -107,7 +107,7 @@ export default function ThankYouPage() {
           initial={{ opacity: 0, scale: 0.98 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.3, duration: 0.9 }}
-          className="relative w-full flex-1 sm:flex-none bg-[#e8e1d5]"
+          className="relative w-full flex-1 sm:flex-none bg-[#f3ece1]"
           style={{ aspectRatio: "unset" }}
         >
           {/* On sm+ apply the portrait ratio via a pseudo-height trick */}
@@ -119,10 +119,10 @@ export default function ThankYouPage() {
               .photo-frame { min-height: 60vh; }
             }
           `}</style>
-          <div className="photo-frame relative w-full h-full min-h-[60vh] sm:min-h-0 bg-[#e8e1d5]">
+          <div className="photo-frame relative w-full h-full min-h-[60vh] sm:min-h-0 bg-[#f3ece1]">
             {imageLoading && (
               <div className="absolute inset-0 flex items-center justify-center bg-[#f0ece4]">
-                <Loader2 className="w-8 h-8 text-[#c5a059] animate-spin" />
+                <Loader2 className="w-8 h-8 text-[#b89358] animate-spin" />
               </div>
             )}
 
@@ -132,7 +132,7 @@ export default function ThankYouPage() {
                 <p className="text-xs font-sans tracking-widest uppercase">No image found</p>
                 <p className="text-[10px] font-sans opacity-60 px-8 text-center">
                   Place an image in<br />
-                  <span className="font-medium text-[#c5a059]">
+                  <span className="font-medium text-[#b89358]">
                     Archive\invitation\thanks
                   </span>
                 </p>
@@ -170,19 +170,19 @@ export default function ThankYouPage() {
 
             {/* Couple Names — centre */}
             <div className="flex flex-col items-center">
-              <div className="w-[1px] h-3 bg-[#c5a059]/40 mb-2" />
+              <div className="w-[1px] h-3 bg-[#b89358]/40 mb-2" />
               <p className="text-5xl sm:text-4xl text-charcoal font-normal tracking-normal leading-tight"
                 style={{ fontFamily: "'Great Vibes', cursive" }}>
                 {BRIDE_NAME}
               </p>
-              <p className="text-[10px] font-sans tracking-[0.35em] text-[#c5a059] uppercase my-1">
+              <p className="text-[10px] font-sans tracking-[0.35em] text-[#b89358] uppercase my-1">
                 &amp;
               </p>
               <p className="text-5xl sm:text-4xl text-charcoal font-normal tracking-normal leading-tight"
                 style={{ fontFamily: "'Great Vibes', cursive" }}>
                 {GROOM_NAME}
               </p>
-              <div className="w-[1px] h-3 bg-[#c5a059]/40 mt-2" />
+              <div className="w-[1px] h-3 bg-[#b89358]/40 mt-2" />
             </div>
 
             {/* Venue — right */}

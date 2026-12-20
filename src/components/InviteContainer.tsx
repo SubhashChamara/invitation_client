@@ -18,7 +18,7 @@ import EventCards from "./EventCards";
 import WeddingTimeline from "./WeddingTimeline";
 import ThankYouSection from "./ThankYouSection";
 import Footer from "./Footer";
-import { WEDDING_DATE_ISO, HOMECOMING_DATE_ISO, API_BASE_URL, WEDDING_DATE_DISPLAY, HOMECOMING_DATE_DISPLAY, BRIDE_NAME, GROOM_NAME } from "@/lib/constants";
+import { WEDDING_DATE_ISO, HOMECOMING_DATE_ISO, API_BASE_URL, WEDDING_DATE_DISPLAY, HOMECOMING_DATE_DISPLAY, BRIDE_NAME, GROOM_NAME, VENUE_MAP_URL } from "@/lib/constants";
 
 type Guest = {
   id: string;
@@ -137,10 +137,10 @@ export default function InviteContainer({ guestSlug }: { guestSlug: string }) {
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: isOpen ? 1 : 0, scale: isOpen ? 1 : 0.95 }}
         transition={{ duration: 1, delay: 0.2 }}
-        className="relative min-h-screen bg-white flex flex-col items-center"
+        className="relative min-h-screen bg-[#1F3D36] flex flex-col items-center"
         style={{ height: isOpen ? 'auto' : '100vh', overflow: isOpen ? 'visible' : 'hidden' }}
       >
-        <FloatingElements />
+        <FloatingElements active={isOpen} />
         
         {/* Full Screen Cinematic Hero Section */}
         <section className="w-full relative z-20">
@@ -163,16 +163,14 @@ export default function InviteContainer({ guestSlug }: { guestSlug: string }) {
         <HappyCouple />
 
         {/* Note from the Couple */}
-        <div className="w-full bg-white flex justify-center pb-20">
-          <CoupleNote eventType={guest.eventType} />
-        </div>
+        <CoupleNote eventType={guest.eventType} />
 
         {/* Wedding Details Header */}
         <WeddingDetailsHeader eventType={guest.eventType} />
 
         {/* Event Specific Cards (e.g., Poruwa) */}
         <EventCards 
-          onLocationClick={() => window.open('https://www.google.com/maps/place/Jetwing+Blue/@7.2416152,79.8392307,718m/data=!3m2!1e3!4b1!4m9!3m8!1s0x3ae2e94e0e8dfdd1:0xb7e9e0067ddd429f!5m2!4m1!1i2!8m2!3d7.2416099!4d79.8418056!16s%2Fg%2F1vh_6tjr?entry=ttu&g_ep=EgoyMDI2MDYwMS4wIKXMDSoASAFQAw%3D%3D')} 
+          onLocationClick={() => window.open(VENUE_MAP_URL, '_blank', 'noopener,noreferrer')} 
           eventType={guest.eventType}
         />
         

@@ -105,36 +105,15 @@ export default function RSVPForm({
       {/* Main Content Layout Container */}
       <div className="flex flex-col lg:flex-row items-center lg:items-start justify-center w-full max-w-6xl gap-12 lg:gap-24 mt-12 w-full">
 
-        {/* Left Column: Image and Save the Date */}
+        {/* Left Column: Save the Date */}
         <div className="flex flex-col items-center w-full lg:w-1/2 max-w-sm">
-          {/* Large Featured Image */}
+          {/* Save the Date Card */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative w-full aspect-[4/5] rounded-[32px] overflow-hidden border border-charcoal/5 shadow-sm"
-          >
-            <Image
-              src="/couple-2.JPG"
-              alt="Happy Couple RSVP"
-              fill
-              className="object-cover object-[center_98%]"
-            />
-            {/* Floating music badge */}
-            <div className={`absolute bottom-4 right-4 w-12 h-12 rounded-full flex items-center justify-center text-white shadow-lg transition-colors duration-500 ${eventType === "homecoming" ? "text-red-800 fill-red-800/10" : "bg-gold"
-              }`}>
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></svg>
-            </div>
-          </motion.div>
-
-          {/* Save the Date Card overlapping the image slightly */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className={`relative w-full ${eventType === "homecoming" ? "bg-red-100" : "bg-sand-light"} rounded-[24px] shadow-lg border border-charcoal/5 p-6 sm:p-8 -mt-20 z-20`}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className={`relative w-full ${eventType === "homecoming" ? "bg-red-100" : "bg-sand-light"} rounded-[24px] shadow-lg border border-charcoal/5 p-6 sm:p-8 z-20`}
           >
             <div className="flex items-center justify-center lg:justify-start gap-2 mb-4">
               <Heart className="w-5 h-5 text-charcoal stroke-[2]" />

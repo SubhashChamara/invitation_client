@@ -1,48 +1,80 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
 
-export default function FloatingElements({ eventType }: { eventType?: string }) {
-  const elements = Array.from({ length: 15 }).map((_, i) => ({
-    id: i,
-    left: `${Math.random() * 100}%`,
-    top: `${Math.random() * 100}%`,
-    duration: Math.random() * 8 + 6,
-    delay: Math.random() * 5,
-    size: Math.random() * 10 + 5,
-    isPetal: Math.random() > 0.5,
-  }));
+type HeartItem = {
+  id: number;
+  left: string;
+  fallDuration: string;
+  fallDelay: string;
+  swayDuration: string;
+  color: string;
+  fontSize: string;
+  opacity: number;
+};
 
-  const isHomecoming = eventType === "homecoming";
+const HEART_COLORS = ["#C9A66B", "#d98f98", "#e9b9b3"];
+
+export default function FloatingElements({
+  count = 24,
+  active = true,
+  eventType: _eventType,
+}: {
+  count?: number;
+  active?: boolean;
+  eventType?: string;
+}) {
+  const [hearts, setHearts] = useState<HeartItem[]>([]);
+
+  useEffect(() => {
+    const items: HeartItem[] = Array.from({ length: count }, (_, k) => {
+      const duration = 14 + Math.random() * 10;
+      return {
+        id: k,
+        left: `${Math.random() * 96}%`,
+        fallDuration: `${duration}s`,
+        fallDelay: `${-Math.random() * duration}s`,
+        swayDuration: `${4 + Math.random() * 3}s`,
+        color: HEART_COLORS[k % 3],
+        fontSize: `${10 + Math.random() * 10}px`,
+        opacity: 0.5 + Math.random() * 0.3,
+      };
+    });
+    setHearts(items);
+  }, [count]);
+
+  if (!active || hearts.length === 0) return null;
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-      {elements.map((el) => (
-        <motion.div
-          key={el.id}
-          className={`absolute ${
-            el.isPetal 
-              ? (isHomecoming ? "bg-rose-300/25 rounded-full blur-[1px]" : "bg-white/20 rounded-full blur-[1px]") 
-              : (isHomecoming ? "bg-rose-gold/30 rotate-45 h-1 w-8" : "bg-gold/30 rotate-45 h-1 w-8")
-          }`}
+    <div
+      className="fixed inset-0 overflow-hidden pointer-events-none z-[7] transition-opacity duration-1000"
+      aria-hidden="true"
+    >
+      {hearts.map((h) => (
+        <span
+          key={h.id}
           style={{
-            left: el.left,
-            top: el.top,
-            width: el.isPetal ? el.size : undefined,
-            height: el.isPetal ? el.size : undefined,
+            position: "absolute",
+            top: "-24px",
+            left: h.left,
+            animation: `heart-fall ${h.fallDuration} linear infinite`,
+            animationDelay: h.fallDelay,
           }}
-          animate={{
-            y: [0, -100, 0],
-            x: [0, Math.random() * 50 - 25, 0],
-            rotate: [0, 180, 360],
-          }}
-          transition={{
-            duration: el.duration,
-            delay: el.delay,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        />
+        >
+          <i
+            style={{
+              display: "block",
+              fontStyle: "normal",
+              lineHeight: 1,
+              color: h.color,
+              fontSize: h.fontSize,
+              opacity: h.opacity,
+              animation: `heart-sway ${h.swayDuration} ease-in-out infinite alternate`,
+            }}
+          >
+            {"\u2665"}
+          </i>
+        </span>
       ))}
     </div>
   );

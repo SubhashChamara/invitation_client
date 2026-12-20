@@ -2,12 +2,20 @@
 @import "leaflet/dist/leaflet.css";
 
 @theme {
-  --color-navy: #0d1b4c;
-  --color-gold: #c5a059;
-  --color-gold-light: #e0c88c;
-  --color-sand: #e8e1d5;
-  --color-sand-light: #f5f2eb;
-  --color-charcoal: #2c2c2c;
+  --color-navy: #1f3d36;
+  --color-emerald-deep: #1f3d36;
+  --color-emerald-dark: #173028;
+  --color-emerald-bg: #14281f;
+  --color-ivory: #f5eee3;
+  --color-ivory-light: #fbf7f0;
+  --color-gold: #c9a66b;
+  --color-gold-light: #d6b67c;
+  --color-gold-dark: #9c7a42;
+  --color-sand: #f5eee3;
+  --color-sand-light: #fbf7f0;
+  --color-charcoal: #1f3d36;
+  --color-ink: #463a2c;
+  --color-muted: #3f5f56;
   --color-surface: rgba(255, 255, 255, 0.05);
 
   --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
@@ -16,8 +24,8 @@
 }
 
 :root {
-  --background: #0d1b4c;
-  --foreground: #ffffff;
+  --background: #1f3d36;
+  --foreground: #f5eee3;
 }
 
 body {
@@ -42,30 +50,60 @@ body {
   box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
 }
 
-/* Antigravity floating class fallback */
-@keyframes float {
-  0% {
-    transform: translateY(0px);
-  }
-
+/* Envelope & Petal animations */
+@keyframes env-pulse {
   50% {
-    transform: translateY(-10px);
-  }
-
-  100% {
-    transform: translateY(0px);
+    opacity: 0.25;
   }
 }
 
-.animate-float {
-  animation: float 6s ease-in-out infinite;
+.env-pulse {
+  animation: env-pulse 2s infinite;
 }
 
-/* Leaflet dark map override somewhat */
+@keyframes petal-fall {
+  to {
+    transform: translateY(110vh) rotate(540deg);
+  }
+}
+
+.env-petal {
+  position: fixed;
+  top: -20px;
+  background: #c9a66b;
+  opacity: 0.8;
+  border-radius: 50% 0 50% 0;
+  animation: petal-fall linear forwards;
+  pointer-events: none;
+  z-index: 60;
+}
+
+@keyframes heart-fall {
+  to {
+    top: 104%;
+  }
+}
+
+@keyframes heart-sway {
+  from {
+    transform: translateX(-14px) rotate(-12deg);
+  }
+  to {
+    transform: translateX(14px) rotate(12deg);
+  }
+}
+
+/* Leaflet map styling */
 .leaflet-container {
-  background-color: #0d1b4c !important;
+  background-color: #f5eee3 !important;
 }
 
 .leaflet-tile {
-  filter: hue-rotate(180deg) invert(100%) opacity(0.8) grayscale(0.5);
+  filter: sepia(0.15) saturate(0.75) brightness(1.02);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .env-petal {
+    display: none;
+  }
 }

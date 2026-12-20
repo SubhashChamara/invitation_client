@@ -1,27 +1,30 @@
 import type { Metadata } from "next";
-import { Montserrat, Cormorant_Garamond, Pinyon_Script } from "next/font/google";
+import { Montserrat, Cormorant_Garamond, Great_Vibes } from "next/font/google";
 import "./globals.css";
 
 const montserrat = Montserrat({
   variable: "--font-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
 });
 
 const cormorant = Cormorant_Garamond({
   variable: "--font-serif",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
 });
 
-const pinyon = Pinyon_Script({
+const greatVibes = Great_Vibes({
   variable: "--font-script",
   subsets: ["latin"],
   weight: "400",
 });
 
 export const metadata: Metadata = {
-  title: "A Day to Remember | Wedding Invitation",
-  description: "Join us for an elegant celebration of love.",
+  title: "Maheshika & Nadir – Wedding Invitation",
+  description:
+    "A digital wedding invitation for Maheshika and Nadir. Tap the wax seal to open the envelope.",
 };
 
 export default function RootLayout({
@@ -32,9 +35,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${montserrat.variable} ${cormorant.variable} ${pinyon.variable} h-full antialiased`}
+      className={`${montserrat.variable} ${cormorant.variable} ${greatVibes.variable} h-full antialiased`}
     >
-      <body className="font-sans min-h-full flex flex-col bg-sand text-charcoal selection:bg-gold selection:text-navy">
+      <body className="font-sans min-h-full flex flex-col bg-emerald-deep text-emerald-deep selection:bg-gold selection:text-ivory">
         {children}
       </body>
     </html>

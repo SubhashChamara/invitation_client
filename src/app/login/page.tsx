@@ -54,7 +54,7 @@ export default function LoginPage() {
         className="w-full max-w-md"
       >
         <div className="text-center mb-10">
-          <h2 className="text-5xl font-script text-gold mb-2">Subhash & Oshani</h2>
+          <h2 className="text-5xl font-script text-gold mb-2">Nadir & Maheshika</h2>
           <p className="text-charcoal/40 uppercase tracking-[0.3em] text-[10px] font-bold">Admin Portal Login</p>
         </div>
 
