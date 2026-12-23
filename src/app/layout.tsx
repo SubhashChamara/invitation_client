@@ -22,9 +22,31 @@ const greatVibes = Great_Vibes({
 });
 
 export const metadata: Metadata = {
-  title: "Maheshika & Nadir – Wedding Invitation",
+  metadataBase: new URL("https://invitation.nexiocards.com"),
+  title: "Maheshika & Nadir - Wedding Invitation",
   description:
-    "A digital wedding invitation for Maheshika and Nadir. Tap the wax seal to open the envelope.",
+    "You are invited! Tap to open your personal digital wedding invitation from Maheshika & Nadir.",
+  openGraph: {
+    title: "Maheshika & Nadir - Wedding Invitation",
+    description: "You are invited! Tap to open your personal digital invitation.",
+    url: "/",
+    siteName: "Maheshika & Nadir",
+    type: "website",
+    images: [
+      {
+        url: "/og-invite.jpg",
+        width: 1200,
+        height: 675,
+        alt: "Maheshika & Nadir - Wedding Celebration",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Maheshika & Nadir - Wedding Invitation",
+    description: "You are invited! Tap to open your personal digital invitation.",
+    images: ["/og-invite.jpg"],
+  },
 };
 
 export default function RootLayout({

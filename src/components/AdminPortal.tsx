@@ -358,8 +358,21 @@ export default function AdminPortal() {
     const publicDomain = FRONTEND_URL;
     const path = inv.eventType === "homecoming" ? "/homecoming/invite" : "/invite";
     const link = `${publicDomain}${path}/${inv.id}`;
-    const eventName = inv.eventType === "homecoming" ? "homecoming celebration" : "wedding";
-    const text = `Hi ${inv.name}, we would love to have you at our ${eventName}! Please view your digital invitation here: ${link}`;
+    const isHomecoming = inv.eventType === "homecoming";
+    // Only BMP symbols (no astral emoji) so WhatsApp Desktop doesn't corrupt them.
+    const divider = "\u2726 \u2500\u2500\u2500\u2500 \u2740 \u2500\u2500\u2500\u2500 \u2726";
+    const heading = isHomecoming
+      ? "*YOU ARE INVITED*\n_to our Homecoming Celebration_"
+      : "*YOU ARE INVITED*\n_to our Wedding Celebration_";
+    const body = isHomecoming
+      ? "With hearts full of joy, we would love for you to join us as we celebrate this beautiful new beginning. Your presence will make our day truly unforgettable."
+      : "Two hearts, one beautiful journey \u2014 and we would be so happy to share the most magical day of our lives with you.";
+    const text =
+      `${divider}\n\n${heading}\n\n${divider}\n\n` +
+      `Dear *${inv.name}*,\n\n${body} \u2764\n\n` +
+      `\u2709 *Open your personal digital invitation*\n${link}\n\n` +
+      `_Tap the link to discover the date, venue, countdown & more_ \u266B\n\n` +
+      `${divider}\n\nWith love & gratitude,\n*S & O* \u2665`;
     const encodedText = encodeURIComponent(text);
     const whatsappUrl = `https://wa.me/${phone}?text=${encodedText}`;
     window.open(whatsappUrl, '_blank');
