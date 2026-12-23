@@ -55,8 +55,14 @@ export default function InviteContainer({ guestSlug }: { guestSlug: string }) {
         return;
       }
 
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 3000);
+
       try {
-        const response = await fetch(`${API_BASE_URL}/api/invitations/${guestSlug}`);
+        const response = await fetch(`${API_BASE_URL}/api/invitations/${guestSlug}`, {
+          signal: controller.signal,
+        });
+        clearTimeout(timeoutId);
         if (response.ok) {
           const data = await response.json();
           setGuest({
@@ -88,6 +94,7 @@ export default function InviteContainer({ guestSlug }: { guestSlug: string }) {
           });
         }
       } catch (error) {
+        clearTimeout(timeoutId);
         console.error("Client-side fetch failed:", error);
         // Fallback on error
         setGuest({
@@ -157,7 +164,7 @@ export default function InviteContainer({ guestSlug }: { guestSlug: string }) {
         <Countdown targetDate={guest.eventType === "homecoming" ? HOMECOMING_DATE_ISO : WEDDING_DATE_ISO} />
 
         {/* Find Your Seat Section */}
-        <FindYourSeat guest={guest} />
+        {/* <FindYourSeat guest={guest} /> */}
 
         {/* The Happy Couple Section */}
         <HappyCouple />

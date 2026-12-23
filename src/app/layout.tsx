@@ -35,6 +35,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${montserrat.variable} ${cormorant.variable} ${greatVibes.variable} h-full antialiased`}
     >
       <body className="font-sans min-h-full flex flex-col bg-emerald-deep text-emerald-deep selection:bg-gold selection:text-ivory">

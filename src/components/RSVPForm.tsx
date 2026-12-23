@@ -244,9 +244,9 @@ export default function RSVPForm({
                   <button
                     type="submit"
                     disabled={!status || isSubmitting}
-                    className={`w-full text-white font-bold py-4 rounded-full transition-all shadow-md active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed text-sm uppercase tracking-widest ${eventType === "homecoming"
+                    className={`w-full text-white font-bold py-4 rounded-full transition-all shadow-md active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed text-sm uppercase tracking-widest ${eventType === "homecoming"
                       ? "bg-red-800 hover:bg-red-700 shadow-red-800/25"
-                      : "bg-gold hover:bg-gold-light shadow-gold/20"
+                      : "bg-gradient-to-br from-[#2f5f53] to-[#1F3D36] hover:from-[#366b5e] hover:to-[#24473f] shadow-[#1F3D36]/30"
                       }`}
                   >
                     {isSubmitting ? "Sending..." : initialStatus ? "Update RSVP" : "Submit"}

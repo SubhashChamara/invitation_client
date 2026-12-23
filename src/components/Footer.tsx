@@ -37,6 +37,34 @@ export default function Footer({ eventType }: { eventType?: string }) {
       >
         {date} · {hall}, {venue}
       </small>
+      <div
+        className="mt-5 pt-4 border-t border-white/10 max-w-xs mx-auto font-sans"
+        style={{ fontSize: "10px", opacity: 0.7 }}
+      >
+        <div>Developed by Zynologic Pvt Ltd</div>
+        <div className="mt-1">
+          Contact WhatsApp:{" "}
+          <a
+            href="https://wa.me/94771776453"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline hover:opacity-100"
+            style={{ color: "#C9A66B" }}
+          >
+            0771776453
+          </a>{" "}
+          |{" "}
+          <a
+            href="https://wa.me/94712900858"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline hover:opacity-100"
+            style={{ color: "#C9A66B" }}
+          >
+            0712900858
+          </a>
+        </div>
+      </div>
     </footer>
   );
 }
