@@ -358,8 +358,10 @@ export default function AdminPortal() {
     const publicDomain = FRONTEND_URL;
     const path = inv.eventType === "homecoming" ? "/homecoming/invite" : "/invite";
     const link = `${publicDomain}${path}/${inv.id}`;
-    const eventName = inv.eventType === "homecoming" ? "homecoming celebration" : "wedding";
-    const text = `Hi ${inv.name}, we would love to have you at our ${eventName}! Please view your digital invitation here: ${link}`;
+    const isHomecoming = inv.eventType === "homecoming";
+    const text = isHomecoming
+      ? `\u2740 *You're Invited to Our Homecoming!* \u2740\n\nHi *${inv.name}*,\n\nWith joyful hearts, we invite you to share in the happiness of our homecoming celebration. Your presence and blessings mean the world to us!\n\n*View Your Digital Invitation:*\n${link}\n\n_Tap the link for event details, location & RSVP._\n\nWarmly,\n*Nadir & Maheshika* \u2740`
+      : `\u2740 *We're Getting Married!* \u2740\n\nHi *${inv.name}*,\n\nWith joyful hearts, we invite you to share in the happiness of our wedding celebration. Your presence and blessings mean the world to us!\n\n*View Your Digital Invitation:*\n${link}\n\n_Tap the link for event details, location & RSVP._\n\nWarmly,\n*Nadir & Maheshika* \u2740`;
     const encodedText = encodeURIComponent(text);
     const whatsappUrl = `https://wa.me/${phone}?text=${encodedText}`;
     window.open(whatsappUrl, '_blank');
